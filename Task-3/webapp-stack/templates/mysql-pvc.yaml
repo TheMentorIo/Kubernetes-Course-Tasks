@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: {{ .Release.Namespace }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  resources:
+    requests:
+      storage: {{ .Values.storage.pvc.size }}
+
+  storageClassName: {{ .Values.storage.pvc.storageClassName }}
+
+  volumeName: mysql-pv

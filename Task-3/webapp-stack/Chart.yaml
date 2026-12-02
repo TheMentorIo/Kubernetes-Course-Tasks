@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp-stack
+description: A Helm chart for the FastAPI guestbook with MySQL read/write replication, NetworkPolicy, and Ingress
+type: application
+version: 0.1.0
+appVersion: "task3"

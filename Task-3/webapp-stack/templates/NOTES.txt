@@ -1,0 +1,15 @@
+Release "{{ .Release.Name }}" has been deployed into namespace "{{ .Release.Namespace }}".
+
+Deployed components:
+  - webapp-api ({{ .Values.app.replicaCount }} replicas, {{ .Values.app.image.repository }}:{{ .Values.app.image.tag }})
+  - mysql-write ({{ .Values.mysql.write.replicaCount }} replica, {{ .Values.mysql.write.image.repository }}:{{ .Values.mysql.write.image.tag }})
+  - mysql-read ({{ .Values.mysql.read.replicaCount }} replicas, {{ .Values.mysql.read.image.repository }}:{{ .Values.mysql.read.image.tag }})
+  - NetworkPolicy: mysql-allow-app (allows TCP 3306 from webapp-api and mysql pods)
+  - Ingress: webapp-ingress (class {{ .Values.ingress.className }})
+
+Check deployment status:
+  kubectl get pods -n {{ .Release.Namespace }}
+
+Access the application via Ingress (run as admin context):
+  kubectl --context minikube port-forward -n ingress-nginx svc/ingress-nginx-controller 8080:80
+  Then open http://localhost:8080

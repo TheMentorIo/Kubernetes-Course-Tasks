@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-config
+  namespace: {{ .Release.Namespace }}
+data:
+  APP_TITLE: {{ .Values.app.config.title | quote }}
+  APP_ENV: {{ .Values.app.config.env | quote }}
+  MYSQL_WRITE_HOST: "mysql-write"
+  MYSQL_READ_HOST: "mysql-read"
+  MYSQL_PORT: {{ .Values.app.config.mysqlPort | quote }}
+  MYSQL_DATABASE: {{ .Values.app.config.mysqlDatabase | quote }}

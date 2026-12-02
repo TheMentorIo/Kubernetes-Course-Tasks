@@ -1,0 +1,45 @@
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task3
+    pullPolicy: IfNotPresent
+  config:
+    title: "hello in MLOPS MENA COMMUNITY"
+    env: "dev"
+    mysqlPort: "3306"
+    mysqlDatabase: "webapp"
+
+mysql:
+  write:
+    replicaCount: 1
+    image:
+      repository: webapp-mysql
+      tag: task3
+      pullPolicy: IfNotPresent
+  read:
+    replicaCount: 2
+    image:
+      repository: webapp-mysql
+      tag: task3
+      pullPolicy: IfNotPresent
+  auth:
+    rootPassword: "rootpass123"
+    user: "webapp"
+    password: "webapp123"
+    replicationUser: "repl"
+    replicationPassword: "repl123"
+
+storage:
+  pv:
+    size: 2Gi
+    hostPath: /data/webapp-mysql
+    nodeName: minikube-m02
+    storageClassName: manual
+    reclaimPolicy: Retain
+  pvc:
+    size: 2Gi
+    storageClassName: manual
+
+ingress:
+  className: nginx
